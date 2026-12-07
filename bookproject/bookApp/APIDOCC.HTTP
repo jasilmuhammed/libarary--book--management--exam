@@ -1,0 +1,70 @@
+@token = 
+
+# API call for creating username
+###
+POST http://127.0.0.1:8000/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "name":"jasil",
+    "email":"jasil@123",
+    "password":"password@123"
+}
+
+#api call for token creation
+###
+GET http://127.0.0.1:8000/
+Content-Type: application/json
+
+{
+    "name":"jasil",
+    "password":"password@123"
+}
+
+
+
+
+
+# Api call for creating bookmodel
+###
+POST http://127.0.0.1:8000/book/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "title":"pathumede aadu",
+    "author":"vaikom mhd basheer",
+    "category":"novel",
+    "isbn":"disais",
+    "available_copies":2
+}
+
+# API call for Borrowrecordmodel
+###
+POST http://127.0.0.1:8000/book/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "borrower_name":"ABC",
+    "borrower_email":"ABc@gmail.com",
+    "borrower_date":12-1-26,
+    "is_returned":"(defualt=false)"
+}
+
+
+
+# API call for getting bookmodel
+###
+GET http://127.0.0.1:8000/book/
+Authorization: Token {{token}}
+
+
+
+
+# API call for updating bookrecord
+###
+PUT http://127.0.0.1:8000/book/1/
+Content-Type: application/json
+Authorization: Token  {{token}}
